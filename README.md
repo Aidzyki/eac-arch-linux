@@ -37,7 +37,7 @@ EAC Linux v2 requires a verified Secure Boot chain (**bootloader + kernel + kern
 1. **Download and inspect the script:**
    ```bash
    git clone https://github.com/Aidzyki/eac-arch-linux.git
-   cd <eac-arch-linux>
+   cd eac-arch-linux
    chmod +x arch-eac-setup.sh
    ```
 
