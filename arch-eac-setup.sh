@@ -395,12 +395,6 @@ setup_secure_boot_keys() {
     die "CachyOS EAC CA was NOT found in 'sbctl list-enrolled-keys'!"
   fi
 }
-if sudo sbctl list-enrolled-keys 2>/dev/null | grep -q "CachyOS EAC CA"; then
-    ok "Verified: CachyOS EAC CA is enrolled in UEFI DB."
-  else
-    die "CachyOS EAC CA was NOT found in 'sbctl list-enrolled-keys'!"
-  fi
-}
 
 # ------------------------------------------------------------------------------
 # Step 4: Sign user's normal boot chain (GRUB std/removable, UKIs, kernels, etc.)
@@ -489,6 +483,7 @@ build_eac_cmdline() {
     "lockdown=integrity"
     "lsm=landlock,lockdown,yama,integrity,bpf"
     "iommu.passthrough=0"
+    "intel_iommu=1"
     "module.sig_enforce=1"
     "sysctl.kernel.kexec_load_disabled=1"
   )
